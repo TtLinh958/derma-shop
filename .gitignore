@@ -1,0 +1,16 @@
+# Dependencies (rất nặng, không bao giờ đẩy lên GitHub)
+node_modules/
+
+# Environment variables (chứa mật khẩu & API key - BẢO MẬT)
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
