@@ -2,8 +2,11 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from './src/config/db.js';
+import { connectRedis } from './src/config/redis.js';
 import healthRoute from './src/routes/health.route.js';
 import authRoute from './src/routes/auth.route.js';
+import sanPhamRoute from './src/routes/sanpham.route.js';
+import noiDungRoute from './src/routes/noidung.route.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -14,23 +17,29 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({
     message: 'Chào mừng đến với Derma Shop API!',
-    healthCheck: '/api/health',
+    endpoints: {
+      health: '/api/health',
+      auth: '/api/auth',
+      sanPham: '/api/san-pham',
+      noiDung: '/api/noi-dung/menu-va-banner',
+    },
   });
 });
 
-// Gắn các nhóm Routes
 app.use('/api/health', healthRoute);
 app.use('/api/auth', authRoute);
+app.use('/api/san-pham', sanPhamRoute);
+app.use('/api/noi-dung', noiDungRoute);
 
 const startServer = async () => {
   try {
     await connectDB();
+    await connectRedis();
     app.listen(PORT, () => {
       console.log(`🚀 Derma Shop Server đang chạy tại: http://localhost:${PORT}`);
-      console.log(`🔎 Test kết nối DB tại: http://localhost:${PORT}/api/health`);
     });
   } catch (error) {
-    console.error('⛔ Không thể khởi động server do lỗi Database.');
+    console.error('⛔ Không thể khởi động server:', error.message);
     process.exit(1);
   }
 };
