@@ -7,6 +7,7 @@ import healthRoute from './src/routes/health.route.js';
 import authRoute from './src/routes/auth.route.js';
 import sanPhamRoute from './src/routes/sanpham.route.js';
 import noiDungRoute from './src/routes/noidung.route.js';
+import donHangRoute from './src/routes/donhang.route.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
       auth: '/api/auth',
       sanPham: '/api/san-pham',
       noiDung: '/api/noi-dung/menu-va-banner',
+      donHang: '/api/don-hang',
     },
   });
 });
@@ -30,6 +32,7 @@ app.use('/api/health', healthRoute);
 app.use('/api/auth', authRoute);
 app.use('/api/san-pham', sanPhamRoute);
 app.use('/api/noi-dung', noiDungRoute);
+app.use('/api/don-hang', donHangRoute);
 
 const startServer = async () => {
   try {
