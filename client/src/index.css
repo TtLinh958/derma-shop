@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kem: #FAF8F5;
+  --color-pastel: #E8F3EC;
+  --color-pastel-dam: #D2E6D9;
+  --color-reu: #2F5233;
+  --color-reu-dam: #213B24;
+  --color-xam-chu: #4A5568;
+  --color-xam-nhat: #718096;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #2D3748;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
